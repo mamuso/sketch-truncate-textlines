@@ -5,11 +5,11 @@ var onRun = function(context) {
   // Ask for some info
   var options = ["Truncate words", "Truncate characters"];
   var choices = createDialog("How many lines do you need?", options, 0);
-  var lines = choices[1];
+  var lines = Number(choices[1]);
   var go = choices[0] == 1000 ? true : false;
   var truncateMode = choices[2];
 
-  if (lines && go) {
+  if (go && isFinite(lines) && lines > 0 && Math.floor(lines) === lines) {
     selection.forEach(function(layer) {
       if (isLayerText(layer)) {
         var text = String(layer.stringValue());
